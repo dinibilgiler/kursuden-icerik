@@ -1,7 +1,5 @@
-g-2026-11-28|gunluk|1795840200000|1795892400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-g-2026-11-29|gunluk|1795926600000|1795978800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-g-2026-11-30|gunluk|1796013000000|1796065200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2026-11-30|ezber|1796059800000|1796070600000|Ezber Kartları|Bu akşam kısa bir dua ezberlemeye ne dersiniz? Kartınız hazır.|index.html#ezber
+u-a88|guncelleme|1796070284358|1796329484358|Kürsüden Gönüllere yenilendi|Yeni özellikler ve düzeltmeler · Güncellemek için dokunun.|index.html#guncelle
 g-2026-12-1|gunluk|1796099400000|1796151600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 g-2026-12-2|gunluk|1796185800000|1796238000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2026-12-2|ezber|1796232600000|1796243400000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
