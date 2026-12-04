@@ -1,11 +1,4 @@
-u-a88|guncelleme|1796071823986|1796331023986|Kürsüden Gönüllere yenilendi|Yeni özellikler ve düzeltmeler · Güncellemek için dokunun.|index.html#guncelle
-u-a89|guncelleme|1796076972946|1796336172946|Kürsüden Gönüllere yenilendi|Yeni özellikler ve düzeltmeler · Güncellemek için dokunun.|index.html#guncelle
-u-a14.8|guncelleme|1796078090732|1796337290732|Kürsüden Gönüllere yenilendi|Sürüm 14.8 yayında: yeni özellikler ve düzeltmeler. Güncellemek için dokunun.|index.html#guncelle
-g-2026-12-3|gunluk|1796272200000|1796324400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-v-2026-12-04-uc-aylar|vaaz|1796315560439|1796374800000|Yeni uzun sohbet: Üç Aylar|Rahmet ve Mağfiret Mevsimi Üzerine · Okumak için dokunun.|vaaz.html#s-2026-12-04-uc-aylar
-h-2026-12-03-uc-aylar|hutbe|1796317105241|1796374800000|Yeni Cuma hutbesi|Üç Aylar · Büyük yazıyla okuyun, dinleyin.|hutbe.html
 g-2026-12-4|gunluk|1796358600000|1796410800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-hc-2026-12-4|hutbe|1796364000000|1796374800000|Hayırlı Cumalar|Bu haftanın hutbesi: Üç Aylar|hutbe.html
 t-2026-12-4|test|1796396400000|1796416200000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2026-12-4|ezber|1796405400000|1796416200000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
 g-2026-12-5|gunluk|1796445000000|1796497200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
@@ -190,3 +183,4 @@ e-2027-3-22|ezber|1805736600000|1805747400000|Ezber Kartları|Bu akşam kısa bi
 t-2027-3-26|test|1806073200000|1806093000000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 k1-2027-05-16|kandil|1810371600000|1810411200000|Yarın Kurban Bayramı|Yarın Kurban Bayramı. Bayram sohbetini okuyabilirsiniz.|kandil.html#kandil-8
 k2-2027-05-16|kandil|1810443600000|1810490400000|Kurban Bayramı|Hayırlı bayramlar! Bayram sohbeti hazır.|kandil.html#kandil-8
+u-a15.1|guncelleme|1796377280746|1796636480746|Kürsüden Gönüllere yenilendi|Sürüm 15.1 yayında: yeni özellikler ve düzeltmeler. Güncellemek için dokunun.|index.html#guncelle
