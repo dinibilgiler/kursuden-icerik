@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kürsüden Gönüllere · Giriş</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f4f2;--kart:#fff;--ink:#17212b;--soluk:#6b7480;--yesil:#0f5a46}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1714;--kart:#18221e;--ink:#e9efe9;--soluk:#9aa8a1;color-scheme:dark}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Roboto,system-ui,sans-serif;padding:20px;box-sizing:border-box}
+main{max-width:380px;width:100%;background:var(--kart);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 18px 40px -24px rgba(0,0,0,.4)}
+.lg{width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,#1d6b54,#0b3c34);color:#e8c460;display:grid;place-items:center;margin:0 auto 12px;font:800 22px Georgia,serif}
+h1{margin:0;font:800 22px system-ui}p{color:var(--soluk);margin:8px 0 0;font-size:15px}
+button,a.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;border-radius:16px;padding:14px;font:800 16px system-ui;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.g{background:#fff;color:#1f1f1f;border:1.5px solid #dadce0}.g svg{width:20px;height:20px}
+.y{background:var(--yesil);color:#fff;border:0}
+.h{color:#b3261e;font-size:14px;margin-top:14px}[hidden]{display:none!important}
+</style></head>
+<body><main>
+<div class="lg">K</div><h1>Kürsüden Gönüllere</h1>
+<div id="a1"><p>Okuma kayıtlarınızı yedeklemek için Google hesabınızla giriş yapın.</p>
+<button class="g" id="gir"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button></div>
+<div id="a2" hidden><p id="hosg"></p><a class="b y" id="don" href="#">Uygulamaya dön</a><p style="font-size:13px">Uygulama kendiliğinden açılmazsa yukarıdaki düğmeye dokunun.</p></div>
+<p class="h" id="h" hidden></p>
+<p id="yok" hidden>Bu sayfa Kürsüden Gönüllere uygulamasındaki <b>Ayarlar → Hesap ve Yedek</b> bölümünden açılır.</p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var s=(location.hash.match(/s=([0-9a-f]{8,64})/)||[])[1];
+if(!s){$('a1').hidden=true;$('yok').hidden=false;return}
+firebase.initializeApp({apiKey:'AIzaSyAHXSGeA92CQUmEkfnDm_sgOLH6Pl0vKSg',authDomain:'kursuden-29670.firebaseapp.com',projectId:'kursuden-29670',appId:'1:177044507238:web:75570519ae843d1a0d3ba7'});
+var auth=firebase.auth();auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function(){});
+function hata(m){$('h').textContent=m;$('h').hidden=false}
+function bitti(u){var link='intent://giris?r='+encodeURIComponent(u.refreshToken)+'&s='+s+'#Intent;scheme=kursuden;package=com.kursudengonullere;end';
+ $('a1').hidden=true;$('a2').hidden=false;$('hosg').textContent='Giriş yapıldı: '+(u.email||u.displayName||'')+'. Uygulamaya dönülüyor…';$('don').href=link;
+ history.replaceState(null,'',location.pathname);setTimeout(function(){location.href=link},300);setTimeout(function(){auth.signOut()},1500)}
+$('gir').onclick=function(){$('h').hidden=true;var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ auth.signInWithPopup(p).then(function(r){bitti(r.user)}).catch(function(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){auth.signInWithRedirect(p);return}
+  if(e&&e.code==='auth/popup-closed-by-user'){hata('Giriş penceresi kapatıldı. Tekrar deneyin.');return}hata('Giriş yapılamadı: '+((e&&e.code)||e))})};
+auth.getRedirectResult().then(function(r){if(r&&r.user)bitti(r.user)}).catch(function(e){hata('Giriş yapılamadı: '+((e&&e.code)||e))});
+})();</script>
+</body></html>
