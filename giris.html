@@ -19,6 +19,7 @@ button,a.b{display:flex;align-items:center;justify-content:center;gap:10px;width
 <div id="a1"><p>Okuma kayıtlarınızı yedeklemek için Google hesabınızla giriş yapın.</p>
 <button class="g" id="gir"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button></div>
 <div id="a2" hidden><p id="hosg"></p><a class="b y" id="don" href="#">Uygulamaya dön</a><p style="font-size:13px">Uygulama kendiliğinden açılmazsa yukarıdaki düğmeye dokunun.</p></div>
+<p id="bag" hidden>Google hesabınız açılıyor…</p>
 <p class="h" id="h" hidden></p>
 <p id="yok" hidden>Bu sayfa Kürsüden Gönüllere uygulamasındaki <b>Ayarlar → Hesap ve Yedek</b> bölümünden açılır.</p>
 </main>
@@ -26,8 +27,17 @@ button,a.b{display:flex;align-items:center;justify-content:center;gap:10px;width
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
-var s=(location.hash.match(/s=([0-9a-f]{8,64})/)||[])[1];
+var CID='';/* Google OAuth Web istemci kimliği */
+var H=location.hash.slice(1),Q={};H.split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)Q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
+function don(q){var link='intent://giris?'+q+'#Intent;scheme=kursuden;package=com.kursudengonullere;end';$('a1').hidden=true;$('a2').hidden=false;$('hosg').textContent='Uygulamaya dönülüyor…';$('don').href=link;history.replaceState(null,'',location.pathname);location.replace(link)}
+// Google'dan dönüş: hiçbir şey göstermeden uygulamaya geç
+if(Q.id_token&&/^[0-9a-f]{8,64}$/.test(Q.state||'')){don('t='+encodeURIComponent(Q.id_token)+'&s='+Q.state);return}
+if(Q.error&&/^[0-9a-f]{8,64}$/.test(Q.state||'')){don('e='+encodeURIComponent(Q.error)+'&s='+Q.state);return}
+var s=(H.match(/(?:^|&)s=([0-9a-f]{8,64})/)||[])[1];
 if(!s){$('a1').hidden=true;$('yok').hidden=false;return}
+// Doğrudan Google hesap seçme ekranına git
+if(CID){$('a1').hidden=true;$('a2').hidden=true;$('bag').hidden=false;var n='';var a=new Uint8Array(12);crypto.getRandomValues(a);for(var i=0;i<a.length;i++)n+=('0'+a[i].toString(16)).slice(-2);
+ location.replace('https://accounts.google.com/o/oauth2/v2/auth?client_id='+encodeURIComponent(CID)+'&redirect_uri='+encodeURIComponent(location.origin+location.pathname)+'&response_type=id_token&scope='+encodeURIComponent('openid email profile')+'&nonce='+n+'&state='+s+'&prompt=select_account');return}
 firebase.initializeApp({apiKey:'AIzaSyAHXSGeA92CQUmEkfnDm_sgOLH6Pl0vKSg',authDomain:'kursuden-29670.firebaseapp.com',projectId:'kursuden-29670',appId:'1:177044507238:web:75570519ae843d1a0d3ba7'});
 var auth=firebase.auth();auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(function(){});
 function hata(m){$('h').textContent=m;$('h').hidden=false}
