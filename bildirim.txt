@@ -1,18 +1,3 @@
-g-2026-12-4|gunluk|1796358600000|1796410800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-u-a15.1|guncelleme|1796377280746|1796636480746|Kürsüden Gönüllere yenilendi|Sürüm 15.1 yayında: yeni özellikler ve düzeltmeler. Güncellemek için dokunun.|index.html#guncelle
-v-2026-12-10-regaib|vaaz|1796389934823|1796979600000|Yeni uzun sohbet: Regaib|Üç Aylar ve Regaib Kandili Üzerine · Okumak için dokunun.|vaaz.html#s-2026-12-10-regaib
-t-2026-12-4|test|1796396400000|1796416200000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
-e-2026-12-4|ezber|1796405400000|1796416200000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
-g-2026-12-5|gunluk|1796445000000|1796497200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-g-2026-12-6|gunluk|1796531400000|1796583600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-g-2026-12-7|gunluk|1796617800000|1796670000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-e-2026-12-7|ezber|1796664600000|1796675400000|Ezber Kartları|Bu akşam kısa bir dua ezberlemeye ne dersiniz? Kartınız hazır.|index.html#ezber
-g-2026-12-8|gunluk|1796704200000|1796756400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-g-2026-12-9|gunluk|1796790600000|1796842800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-k1-2026-12-10|kandil|1796806800000|1796846400000|Yarın akşam Regaib Kandili|Yarın akşam Regaib Kandili. Sohbetini şimdiden okuyabilirsiniz.|kandil.html#kandil-2
-e-2026-12-9|ezber|1796837400000|1796848200000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
-g-2026-12-10|gunluk|1796877000000|1796929200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-k2-2026-12-10|kandil|1796878800000|1796925600000|Bu gece Regaib Kandili|Hayırlı kandiller! Bu gecenin sohbeti hazır.|kandil.html#kandil-2
 g-2026-12-11|gunluk|1796963400000|1797015600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 t-2026-12-11|test|1797001200000|1797021000000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2026-12-11|ezber|1797010200000|1797021000000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
