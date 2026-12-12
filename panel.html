@@ -1355,7 +1355,7 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
     bildir([['d-'+did.replace(/[^0-9]/g,'').slice(0,12),'vaaz',t1,t1+48*3600e3,'Duyuru',t,'index.html']])};
   $('#d-del').onclick=function(){dsend({id:'',metin:''},'Duyuru kaldırıldı.')};
   // ---- Hikâyeler: hikaye.json (duyuru hikâyesi ve görünüm ayarları) ----
-  (function(){var HK={},T=[['vakit','Vakit'],['sohbet','Sohbet'],['ayet','Âyet'],['hadis','Hadis'],['dua','Dua'],['gh','Günün hadisi'],['hafta','Haftan']];
+  (function(){var HK={},T=[['vakit','Vakit'],['sohbet','Sohbet'],['birlikte','Birlikte'],['ayet','Âyet'],['hadis','Hadis'],['dua','Dua'],['gh','Günün hadisi'],['hafta','Haftan']];
    function hsay(t,e){var x=$('#hk-st');x.textContent=t;x.style.color=e?'#d0283c':''}
    function ciz(){var g=HK.g||[];$('#hk-g').innerHTML=T.map(function(t){return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-k="'+t[0]+'" '+(g.indexOf(t[0])<0?'checked':'')+' style="width:20px;height:20px">'+t[1]+'</label>'}).join('');
     $('#hk-vb').checked=HK.vb!==false;var d=HK.d;
