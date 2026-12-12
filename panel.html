@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="panel-surum" content="57">
+<meta name="panel-surum" content="58">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kürsüden Gönüllere Hutbe Paneli</title>
@@ -362,7 +362,47 @@ function ac(pw){st('Açılıyor…');return anahtar(pw).then(function(k){K=k;try
 if(!(window.crypto&&crypto.subtle)){st('Bu tarayıcı mesajları açamıyor.');$('ms-gir').hidden=true;return}
 $('ms-ac').onclick=function(){ac($('ms-pw').value);$('ms-pw').value=''};$('ms-yn').onclick=yukle;$('ms-ok').onchange=yukle;
 $('ms-cx').onclick=function(){try{localStorage.removeItem('ms_pw')}catch(e){}K=null;$('ms-gir').hidden=false;$('ms-ic').hidden=true;$('ms-l').innerHTML='';st('Parola bu cihazdan silindi.')};
-try{var pw=localStorage.getItem('ms_pw');if(pw)ac(pw)}catch(e){}})()</script><!--/mesaj-panel-->
+var GP='';try{GP=sessionStorage.getItem('pn_gir')||''}catch(e){}
+function bagBtn(){var x=$('ms-bag');if(!x){x=document.createElement('div');x.id='ms-bag';x.style.cssText='margin:6px 0 10px';$('ms-ic').insertBefore(x,$('ms-ic').firstChild)}
+ var pw='';try{pw=localStorage.getItem('ms_pw')||''}catch(e){}
+ if(!GP||!pw||pw===GP){x.innerHTML='';return}
+ x.innerHTML='<button type="button" class="btn" id="ms-bg">Mesaj parolasını giriş şifremle aynı yap</button><p class="note" style="margin:4px 0 0">Bundan sonra mesajlar panele girişle birlikte kendiliğinden açılır; ayrı parola sorulmaz.</p>';
+ $('ms-bg').onclick=function(){if(!tk()){st('Önce üstteki “Erişim anahtarı” bölümüne anahtarı girin.');return}var b=this;b.disabled=true;b.textContent='Güncelleniyor…';
+  var S=crypto.subtle,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  function tur(p,s,kul){return S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']).then(function(k){return S.deriveKey({name:'PBKDF2',salt:s,iterations:G.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,[kul])})}
+  tur(pw,ub(G.salt),'decrypt').then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(G.iv)},k,ub(G.ct))}).then(function(jwk){return tur(GP,salt,'encrypt').then(function(k2){return S.encrypt({name:'AES-GCM',iv:iv},k2,jwk)})})
+  .then(function(ct){var YG={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:G.it};window.__YG=YG;var PU='https://api.github.com/repos/dinibilgiler/kursuden-icerik/contents/panel.html';
+   return fetch(PU+'?t='+Date.now(),{cache:'no-store',headers:{Authorization:'Bearer '+tk(),Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(g){
+    var h=new TextDecoder().decode(ub(String(g.content).replace(/\s/g,''))),i=h.indexOf('var G={"salt"'),j=h.indexOf('}',i);if(i<0||j<0)throw 'G';
+    h=h.slice(0,i)+'var G='+JSON.stringify(YG)+h.slice(j+1);var u=new TextEncoder().encode(h),s2='';for(var q=0;q<u.length;q+=8192)s2+=String.fromCharCode.apply(null,u.subarray(q,q+8192));
+    return fetch(PU,{method:'PUT',headers:{Authorization:'Bearer '+tk(),Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Mesaj parolası giriş şifresine bağlandı',content:btoa(s2),sha:g.sha})}).then(function(r){if(!r.ok)throw r.status})})})
+  .then(function(){if(window.__YG)G=window.__YG;try{localStorage.setItem('ms_pw',GP)}catch(e){}$('ms-bag').innerHTML='<p class="note">✓ Tamam. Mesaj parolası artık giriş şifrenizle aynı; panele girince mesajlar kendiliğinden açılır.</p>'},
+   function(e){b.disabled=false;b.textContent='Mesaj parolasını giriş şifremle aynı yap';st(e===401?'Erişim anahtarı geçersiz.':'Güncellenemedi ('+e+'). Tekrar deneyin.')})}}
+var _ac=ac;ac=function(pw,sessiz){return anahtar(pw).then(function(k){K=k;try{localStorage.setItem('ms_pw',pw)}catch(e){}$('ms-gir').hidden=true;$('ms-ic').hidden=false;yukle();bagBtn()},function(){if(!sessiz)st('Parola yanlış.');throw 0})};
+$('ms-ac').onclick=function(){ac($('ms-pw').value).catch(function(){});$('ms-pw').value=''};
+try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(function(){if(GP)return ac(GP,1);throw 0}).catch(function(){st(GP?'Mesaj parolası giriş şifrenizden farklı. Mesaj parolasını bir kez girin; sonra “giriş şifremle aynı yap” düğmesiyle bağlayabilirsiniz.':'')})}catch(e){}})()</script><!--/mesaj-panel-->
+<!--hk--><h2 style="margin-top:26px" id="hkH">Hikâyeler (Android)</h2>
+      <p class="note">Ana sayfanın üstündeki yuvarlak hikâyeler kendiliğinden günün sohbetinden, vakitlerden ve kullanıcının okumalarından oluşur. Buradan herkese görünecek bir <b>duyuru hikâyesi</b> ekleyebilir, hangi hikâyelerin görüneceğini seçebilirsiniz. Uygulama açılınca birkaç dakika içinde uygulanır.</p>
+      <div style="display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px">
+        <b style="font:800 1rem var(--f-ui)">Duyuru hikâyesi</b>
+        <label style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Başlık (en çok 40 harf)<input id="hk-b" maxlength="40" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--f-ui);padding:8px 10px" placeholder="Örnek: Hayırlı Kandiller"></label>
+        <label style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Metin (en çok 300 harf)<textarea id="hk-m" maxlength="300" rows="3" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.4 var(--f-ui);padding:8px 10px;resize:vertical"></textarea></label>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <label style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Düğme<select id="hk-u" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f-ui);padding:8px"><option value="">Düğme yok</option><option value="hutbe.html">Cuma hutbesi</option><option value="kandil.html">Kandiller</option><option value="sohbet.html">Sohbet Merkezi</option><option value="sabah.html#devam">Günün sohbeti</option><option value="ramazan.html">Ramazan</option><option value="cuma.html">Cuma sohbetleri</option><option value="vaaz.html">Uzun sohbet</option><option value="namaz.html">Namaz vakitleri</option></select></label>
+          <label style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Renk<select id="hk-r" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f-ui);padding:8px"><option value="y">Yeşil</option><option value="m">Mavi</option><option value="p">Mor</option><option value="a">Altın</option><option value="k">Bordo</option></select></label>
+          <label style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Süre<select id="hk-s" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f-ui);padding:8px"><option value="1">1 gün</option><option value="3" selected>3 gün</option><option value="7">7 gün</option><option value="30">30 gün</option></select></label>
+        </div>
+        <div class="row"><button type="button" class="btn" id="hk-pub">Hikâyeyi yayınla</button><button type="button" class="btn" id="hk-del">Hikâyeyi kaldır</button></div>
+        <p class="note" id="hk-son"></p>
+      </div>
+      <div style="display:grid;gap:6px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px">
+        <b style="font:800 1rem var(--f-ui)">Görünecek hikâyeler</b>
+        <div id="hk-g" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font:600 14px var(--f-ui)"></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font:600 14px var(--f-ui);margin-top:6px"><input type="checkbox" id="hk-vb" checked style="width:20px;height:20px">Vakitlerde âyet / hadis bildirimi yeni kullanıcılarda açık başlasın<br><small style="color:var(--muted);font-weight:500">Kullanıcı Ayarlar’dan kendisi açıp kapatabilir; onun seçimi her zaman geçerlidir.</small></label>
+        <div class="row"><button type="button" class="btn" id="hk-kay">Ayarları kaydet</button></div>
+      </div>
+      <p class="status" id="hk-st" aria-live="polite"></p>
+
       <h2 style="margin-top:26px">Duyuru</h2>
       <p class="note">Uygulamayı açan herkese ana sayfanın köşesinde küçük bir kutuda bir kez gösterilir (ör. "Lütfen uygulamayı güncelleyin").</p>
       <label for="d-txt" style="display:grid;gap:4px;font:700 .8rem var(--f-ui);color:var(--muted)">Duyuru metni (en çok 200 harf)
@@ -1295,6 +1335,21 @@ try{var pw=localStorage.getItem('ms_pw');if(pw)ac(pw)}catch(e){}})()</script><!-
     var did=new Date().toISOString(),t1=Date.now();dsend({id:did,metin:t},'Gönderildi. Uygulamayı açanlar birkaç dakika içinde görür (her kişiye bir kez); bildirimi açık olanlara birkaç saat içinde bildirim gider.');
     bildir([['d-'+did.replace(/[^0-9]/g,'').slice(0,12),'vaaz',t1,t1+48*3600e3,'Duyuru',t,'index.html']])};
   $('#d-del').onclick=function(){dsend({id:'',metin:''},'Duyuru kaldırıldı.')};
+  // ---- Hikâyeler: hikaye.json (duyuru hikâyesi ve görünüm ayarları) ----
+  (function(){var HK={},T=[['vakit','Vakit'],['sohbet','Sohbet'],['ayet','Âyet'],['hadis','Hadis'],['dua','Dua'],['gh','Günün hadisi'],['hafta','Haftan']];
+   function hsay(t,e){var x=$('#hk-st');x.textContent=t;x.style.color=e?'#d0283c':''}
+   function ciz(){var g=HK.g||[];$('#hk-g').innerHTML=T.map(function(t){return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-k="'+t[0]+'" '+(g.indexOf(t[0])<0?'checked':'')+' style="width:20px;height:20px">'+t[1]+'</label>'}).join('');
+    $('#hk-vb').checked=HK.vb!==false;var d=HK.d;
+    $('#hk-son').textContent=d&&d.b&&d.bit>Date.now()?'Yayında: “'+d.b+'” · '+new Date(d.bit).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'’e kadar':'Şu an yayında duyuru hikâyesi yok.';
+    if(d&&d.b){$('#hk-b').value=d.b;$('#hk-m').value=d.m||'';$('#hk-u').value=d.u||'';$('#hk-r').value=d.r||'y'}}
+   fetch('https://dinibilgiler.github.io/kursuden-icerik/hikaye.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){HK=j||{};ciz()});ciz();
+   function kaydet(ok){if(!tok()){$('#tokBox').hidden=false;hsay('Önce erişim anahtarını girin.',true);return}hsay('Gönderiliyor…');
+    put('hikaye.json',JSON.stringify(HK),'Hikâye ayarları').then(function(){hsay(ok);ciz()}).catch(function(r){hsay(r&&r.st===401?'Anahtar geçersiz.':'Gönderilemedi. Tekrar deneyin.',true)})}
+   $('#hk-pub').onclick=function(){var b=$('#hk-b').value.trim(),m=$('#hk-m').value.trim();if(!b){hsay('Başlığı yazın.',true);return}
+    HK.d={id:String(Date.now()),b:b,m:m,u:$('#hk-u').value,r:$('#hk-r').value,bit:Date.now()+(+$('#hk-s').value)*864e5};kaydet('Yayınlandı. Uygulamayı açanların hikâye şeridinin başında görünür.')};
+   $('#hk-del').onclick=function(){HK.d=null;$('#hk-b').value='';$('#hk-m').value='';kaydet('Duyuru hikâyesi kaldırıldı.')};
+   $('#hk-kay').onclick=function(){HK.g=[].filter.call($('#hk-g').querySelectorAll('input'),function(x){return !x.checked}).map(function(x){return x.dataset.k});HK.vb=$('#hk-vb').checked;kaydet('Ayarlar kaydedildi.')};
+  })();
   function sha256(m){var K=[],H=[],i,j,p=2;for(;K.length<64;p++){for(j=2;j*j<=p&&p%j;j++);if(j*j>p){if(H.length<8)H.push(Math.pow(p,.5)*4294967296|0);K.push(Math.pow(p,1/3)*4294967296|0)}}
   var b=unescape(encodeURIComponent(m)),l=b.length,w=[],a;for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-i%4*8);w[l>>2]|=128<<(24-l%4*8);w[((l+8)>>6<<4)+15]=l*8;
   var h=H.slice();for(i=0;i<w.length;i+=16){var v=h.slice(),W=[];for(j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{var x=W[j-15],y=W[j-2];W[j]=(((x>>>7|x<<25)^(x>>>18|x<<14)^x>>>3)+W[j-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^y>>>10)+W[j-16])|0}
