@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="panel-surum" content="58">
+<meta name="panel-surum" content="59">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kürsüden Gönüllere Hutbe Paneli</title>
@@ -378,9 +378,28 @@ function bagBtn(){var x=$('ms-bag');if(!x){x=document.createElement('div');x.id=
     return fetch(PU,{method:'PUT',headers:{Authorization:'Bearer '+tk(),Accept:'application/vnd.github+json'},body:JSON.stringify({message:'Mesaj parolası giriş şifresine bağlandı',content:btoa(s2),sha:g.sha})}).then(function(r){if(!r.ok)throw r.status})})})
   .then(function(){if(window.__YG)G=window.__YG;try{localStorage.setItem('ms_pw',GP)}catch(e){}$('ms-bag').innerHTML='<p class="note">✓ Tamam. Mesaj parolası artık giriş şifrenizle aynı; panele girince mesajlar kendiliğinden açılır.</p>'},
    function(e){b.disabled=false;b.textContent='Mesaj parolasını giriş şifremle aynı yap';st(e===401?'Erişim anahtarı geçersiz.':'Güncellenemedi ('+e+'). Tekrar deneyin.')})}}
+function yeniAnahtar(){var x=$('ms-yk');if(!x){x=document.createElement('div');x.id='ms-yk';x.style.cssText='margin-top:10px';$('ms-gir').parentNode.insertBefore(x,$('ms-gir').nextSibling)}
+ if(!GP){x.innerHTML='';return}
+ x.innerHTML='<p class="note" style="margin:6px 0">Mesaj parolasını hatırlamıyorsanız giriş şifrenizle çalışan <b>yeni bir mesaj anahtarı</b> oluşturun. Bundan sonra gelen mesajlar panele girişle kendiliğinden açılır. <b>Daha önce gelmiş mesajlar açılamaz.</b> Uygulamanın Android 17.4 ve sonraki sürümleri yeni anahtarı kullanır.</p><button type="button" class="btn" id="ms-yb">Yeni mesaj anahtarı oluştur</button>';
+ $('ms-yb').onclick=function(){var b=this;if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Emin misiniz? Eski mesajlar açılamaz · Evet, oluştur';return}
+  if(!tk()){st('Önce üstteki “Erişim anahtarı” bölümüne anahtarı girin.');return}b.disabled=true;b.textContent='Oluşturuluyor…';
+  var S=crypto.subtle,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),KP,YG,PUB;
+  function api(f){return 'https://api.github.com/repos/dinibilgiler/kursuden-icerik/contents/'+f}
+  function al(f){return fetch(api(f)+'?t='+Date.now(),{cache:'no-store',headers:{Authorization:'Bearer '+tk(),Accept:'application/vnd.github+json'}}).then(function(r){if(r.status===404)return {};if(!r.ok)throw r.status;return r.json()})}
+  function yaz(f,metin,sha,msg){var u=new TextEncoder().encode(metin),s2='';for(var q=0;q<u.length;q+=8192)s2+=String.fromCharCode.apply(null,u.subarray(q,q+8192));var body={message:msg,content:btoa(s2)};if(sha)body.sha=sha;
+   return fetch(api(f),{method:'PUT',headers:{Authorization:'Bearer '+tk(),Accept:'application/vnd.github+json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status})}
+  S.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']).then(function(k){KP=k;return Promise.all([S.exportKey('jwk',k.privateKey),S.exportKey('jwk',k.publicKey)])})
+  .then(function(r){PUB={kty:'EC',crv:'P-256',x:r[1].x,y:r[1].y};var gz=new TextEncoder().encode(JSON.stringify(r[0]));
+   return S.importKey('raw',new TextEncoder().encode(GP),'PBKDF2',false,['deriveKey']).then(function(k){return S.deriveKey({name:'PBKDF2',salt:salt,iterations:G.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt'])}).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,gz)})})
+  .then(function(ct){YG={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:G.it};return al('panel.html')})
+  .then(function(g){var h=new TextDecoder().decode(ub(String(g.content).replace(/\s/g,''))),i=h.indexOf('var G={"salt"'),j=h.indexOf('}',i);if(i<0||j<0)throw 'G';
+   h=h.slice(0,i)+'var G='+JSON.stringify(YG)+h.slice(j+1);return yaz('panel.html',h,g.sha,'Yeni mesaj anahtarı (giriş şifresiyle)')})
+  .then(function(){return al('mesaj_anahtar.json')}).then(function(g){return yaz('mesaj_anahtar.json',JSON.stringify({pub:PUB,t:Date.now()}),g&&g.sha,'Yeni mesaj anahtarı (açık)')})
+  .then(function(){G=YG;x.innerHTML='<p class="note">✓ Yeni mesaj anahtarı kuruldu. Bundan sonraki mesajlar panele girişle birlikte açılır.</p>';return ac(GP,1)},
+   function(e){b.disabled=false;delete b.dataset.ok;b.textContent='Yeni mesaj anahtarı oluştur';st(e===401?'Erişim anahtarı geçersiz.':'Oluşturulamadı ('+e+'). Tekrar deneyin.')}).catch(function(){})}}
 var _ac=ac;ac=function(pw,sessiz){return anahtar(pw).then(function(k){K=k;try{localStorage.setItem('ms_pw',pw)}catch(e){}$('ms-gir').hidden=true;$('ms-ic').hidden=false;yukle();bagBtn()},function(){if(!sessiz)st('Parola yanlış.');throw 0})};
 $('ms-ac').onclick=function(){ac($('ms-pw').value).catch(function(){});$('ms-pw').value=''};
-try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(function(){if(GP)return ac(GP,1);throw 0}).catch(function(){st(GP?'Mesaj parolası giriş şifrenizden farklı. Mesaj parolasını bir kez girin; sonra “giriş şifremle aynı yap” düğmesiyle bağlayabilirsiniz.':'')})}catch(e){}})()</script><!--/mesaj-panel-->
+try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(function(){if(GP)return ac(GP,1);throw 0}).catch(function(){st(GP?'Mesaj parolası giriş şifrenizden farklı. Biliyorsanız bir kez girin ve “giriş şifremle aynı yap” düğmesine basın; bilmiyorsanız aşağıdan yeni anahtar oluşturun.':'');yeniAnahtar()})}catch(e){}})()</script><!--/mesaj-panel-->
 <!--hk--><h2 style="margin-top:26px" id="hkH">Hikâyeler (Android)</h2>
       <p class="note">Ana sayfanın üstündeki yuvarlak hikâyeler kendiliğinden günün sohbetinden, vakitlerden ve kullanıcının okumalarından oluşur. Buradan herkese görünecek bir <b>duyuru hikâyesi</b> ekleyebilir, hangi hikâyelerin görüneceğini seçebilirsiniz. Uygulama açılınca birkaç dakika içinde uygulanır.</p>
       <div style="display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px">
