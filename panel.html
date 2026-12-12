@@ -996,9 +996,25 @@ try{var pw=localStorage.getItem('ms_pw');if(pw)ac(pw)}catch(e){}})()</script><!-
       R.push(['k2-'+d,'kandil',tms(d,8),tms(d,21),gece?'Bu gece '+n:ter?'Bu akşam ilk teravih':n,
         gece?(/Kadir/.test(n)?'Kadir Geceniz mübarek olsun! Bu gecenin sohbeti hazır.':'Hayırlı kandiller! Bu gecenin sohbeti hazır.'):ter?'Hayırlı Ramazanlar! Ramazan sohbetleri hazır.':'Hayırlı bayramlar! Bayram sohbeti hazır.',u])});
     return R.filter(function(x){return x[3]>now})}
+  // Perşembe akşamı: yarın Cuma hatırlatması
+  function cumaKayit(){var R=[],b=new Date();for(var i=0;i<60;i++){var d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i);if(d.getDay()!==4)continue;var g=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      var t1=new Date(d.getFullYear(),d.getMonth(),d.getDate(),20,0).getTime(),t2=new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,30).getTime();if(t2<=Date.now())continue;
+      R.push(['c-'+g,'cuma',t1,t2,'Yarın Cuma 🕌','Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.','cuma.html'])}return R}
+  // Haftada bir (Salı akşamı): uygulamada bilinmeyen bir özelliği tanıtan ipucu
+  var KSF=[['🎧 Sohbeti dinleyin','Sohbet sayfasındaki hoparlöre dokunun; uygulamadan çıksanız da okuma sohbetin sonuna kadar sürer.','sabah.html#devam'],
+    ['🧭 Konu yolculukları','Sabır, şükür, aile, namaz… Bir konuyu 7 sohbette baştan sona okuyun. Sohbet Merkezi › Yolculuk','sohbet.html#yol'],
+    ['⏳ Vakte geri sayım','Sıradaki namaz vaktine geri sayımı kilit ekranına ekleyin. Vakitler › Geri sayım','namaz.html'],
+    ['✍️ Söz kartları','Sohbetteki âyet, hadis ve duaları görsel kart yapıp WhatsApp’ta paylaşın.','sohbet.html#paylas'],
+    ['📍 Yakınımdaki camiler','Yakınınızdaki cami ve kütüphaneleri yol tarifiyle bulun.','yakin.html'],
+    ['📌 Simge kısayolları','Uygulama simgesine basılı tutun: Günün sohbeti, Kıble, Kur’an ve Vakitlere tek dokunuşla gidin.','index.html'],
+    ['🔠 Kürsü modu','Sohbeti büyük yazıyla, kaydırarak kürsüden rahatça okuyun.','sabah.html#devam'],
+    ['🧭 Neler yapabilirim?','Uygulamanın bütün özellikleri tek sayfada: Ayarlar › Neler yapabilirim?','rehber.html']];
+  function kesifKayit(){var R=[],b=new Date(),bas=new Date(2026,11,22).getTime();for(var i=0;i<60;i++){var d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i);if(d.getDay()!==2||d.getTime()<bas)continue;var g=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      var t1=new Date(d.getFullYear(),d.getMonth(),d.getDate(),20,15).getTime(),t2=new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,30).getTime();if(t2<=Date.now())continue;
+      var k=KSF[Math.floor((d.getTime()-bas)/(7*864e5))%KSF.length];R.push(['f-'+g,'kesif',t1,t2,k[0],k[1],k[2]])}return R}
   function bildir(items){
     return gh('bildirim.txt').then(function(g){var L=[];if(g.ok&&g.j.content){try{L=ub64(g.j.content).split('\n')}catch(e){L=[]}}
-      var now=Date.now(),yeni=kandilKayit().concat(gunlukKayit(),ezberKayit(),testKayit(),items||[]),ids={};yeni.forEach(function(x){ids[x[0]]=1});
+      var now=Date.now(),yeni=kandilKayit().concat(gunlukKayit(),ezberKayit(),testKayit(),cumaKayit(),kesifKayit(),items||[]),ids={};yeni.forEach(function(x){ids[x[0]]=1});
       L=L.filter(function(l){var f=l.split('|');return f.length>=7&&+f[3]>now&&!ids[f[0]]});
       yeni.forEach(function(x){L.push([x[0],x[1],Math.round(x[2]),Math.round(x[3]),btemiz(x[4]),btemiz(x[5]),x[6]].join('|'))});
       L.sort(function(a,b){return (+a.split('|')[2])-(+b.split('|')[2])});
