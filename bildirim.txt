@@ -4,6 +4,7 @@ v-2026-12-18-soz|vaaz|1797514318347|1797584400000|Yeni uzun sohbet: Söz|Dijital
 c-2026-12-17|cuma|1797526800000|1797539400000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2026-12-18|gunluk|1797568200000|1797620400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 hc-2026-12-18|hutbe|1797573600000|1797584400000|Hayırlı Cumalar|Bu haftanın hutbesi: undefined|hutbe.html
+kh-kehf2972|birlikte|1797575400000|1797618600000|📖 Cuma Kehf halkası|Bugün Cuma: Kehf Sûresini birlikte okuyalım. Okuyunca halkada dokunun, kaç kişi okuduk görelim.|cevrimici.html#k-kehf2972
 t-2026-12-18|test|1797606000000|1797625800000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2026-12-18|ezber|1797615000000|1797625800000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
 g-2026-12-19|gunluk|1797654600000|1797706800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
