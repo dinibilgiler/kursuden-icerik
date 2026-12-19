@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="panel-surum" content="73">
+<meta name="panel-surum" content="74">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kürsüden Gönüllere Hutbe Paneli</title>
@@ -1738,8 +1738,8 @@ var D=[['anahtar','Erişim anahtarı','Kaydetmek için gerekli','key','#b23a4b']
 var TABS=[['Hutbe','doc',['hutbe','arsiv']],['Sohbetler','book',['vaaz','soh']],['Duyuru','bell',['soru','birlikte','hikaye','mesaj','duyuru','surum']],['Ayarlar','set',['menu','dtema','ses','uyg','sifre']]];
 var W=document.querySelector('.wrap'),Y=document.querySelector('[data-pane=yon]'),HW=document.getElementById('hutbeWrap'),SOH=document.getElementById('soh'),MODE=document.querySelector('.mode');
 var TB=document.getElementById('tokBox'),AK=document.createElement('div');AK.innerHTML='<p class="note" style="margin-top:0">Panelden bir şey <b>kaydetmek ya da göndermek</b> için bu telefona bir kez GitHub erişim anahtarını yazmanız gerekir. Anahtarı kutuya yapıştırıp <b>Kaydet</b>\'e basın; panel sizi kaldığınız bölüme geri götürür.</p>';AK.appendChild(TB);var N={hutbe:HW,soh:SOH,anahtar:AK};var K=[['Hocaya Sor ·','soru'],['Birlikte ·','birlikte'],['Hikâyeler','hikaye'],['Gelen mesajlar','mesaj'],['Geçmiş','arsiv'],['menü düzeni','menu'],['Okuyucu sesleri','ses'],['Sayfa tasarımı','dtema'],['Uygulamalarımız','uyg'],['Uzun Sohbet','vaaz'],['Duyuru','duyuru'],['sürümü','surum'],['şifresi','sifre']];
-[].slice.call(Y.children).filter(function(x){return x.tagName==='H2'}).forEach(function(h){var t=h.textContent,k=K.filter(function(z){return t.indexOf(z[0])>=0})[0];if(!k||N[k[1]])return;
-  var g=document.createElement('div'),n=h,a=[];while(n){a.push(n);n=n.nextSibling;if(n&&n.nodeType===1&&n.tagName==='H2')break}a.forEach(function(x){g.appendChild(x)});N[k[1]]=g});
+var SON=null;[].slice.call(Y.children).filter(function(x){return x.tagName==='H2'}).forEach(function(h){var t=h.textContent,k=K.filter(function(z){return t.indexOf(z[0])>=0})[0],g;if(k&&!N[k[1]]){g=document.createElement('div');N[k[1]]=g;SON=g}else if(!k&&SON){g=SON}else return;
+  var n=h,a=[];while(n){a.push(n);n=n.nextSibling;if(n&&n.nodeType===1&&n.tagName==='H2')break}a.forEach(function(x){g.appendChild(x)})});
 MODE.style.display='none';SOH.hidden=false;SOH.classList.remove('panel');
 var host=document.createElement('div');host.className='pz-host';MODE.parentNode.insertBefore(host,MODE.nextSibling);
 var home=document.createElement('div');home.className='pz-home';host.appendChild(home);var bar=document.createElement('div');bar.className='pz-bar';bar.innerHTML='<button type="button">‹ Ana menü</button><b></b>';host.appendChild(bar);
