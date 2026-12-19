@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="panel-surum" content="72">
+<meta name="panel-surum" content="73">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kürsüden Gönüllere Hutbe Paneli</title>
@@ -478,6 +478,15 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
     </div></details>
   <details><summary style="font:700 .95rem var(--f-ui);cursor:pointer">Akıştaki son paylaşımlar</summary><div id="akL" style="display:grid;gap:6px;margin-top:8px"></div></details>
   <p class="status" id="akSt" aria-live="polite"></p>
+</div>
+
+<h2 style="margin-top:26px">🤖 Asr'a Sor</h2>
+<div class="card" style="display:grid;gap:10px;text-align:left">
+  <p class="note" style="margin:0">Asr, kullanıcının sorusunu uygulamadaki sohbet ve kitaplardan bulduğu kaynaklarla cevaplar. Cloudflare'de kurduğunuz Asr sunucusunun adresini buraya yazın. Adres boşsa uygulamada "çok yakında" yazar ve yalnız ilgili kaynaklar listelenir.</p>
+  <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="asA"> Asr açık</label>
+  <label>Sunucu adresi<input id="asU" type="url" placeholder="https://asr.kullaniciadi.workers.dev" style="width:100%"></label>
+  <div class="row"><button type="button" class="btn" id="asK">Kaydet</button></div>
+  <p class="status" id="asSt" aria-live="polite"></p>
 </div>
 <!--ortak--><style>#ogH~div,#ogH~details{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}#ogH~div *,#ogH~details *{min-width:0;max-width:100%;box-sizing:border-box}#ogH~div select,#ogH~div input,#ogH~div textarea{width:100%}#ogH~div .row select,#ogH~div .row input{width:auto;flex:1 1 140px}#ogH~div .note,#ogH~div b{overflow-wrap:anywhere}#og-l a.btn,#tg-l a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}</style><h2 style="margin-top:26px" id="ogH">Birlikte · Ortak gruplar ve denetim</h2>
       <p class="note">Buradan açtığınız hatim, dua halkası ve dua zincirleri <b>herkesin</b> Birlikte sayfasında en üstte “Kürsüden Gönüllere” rozetiyle görünür. Kullanıcıların kendi açtığı gruplar yalnızca davet edilenlere görünür; şikâyet gelen bir grubu aşağıdaki <b>Denetim</b> bölümünden koduyla silebilirsiniz.</p>
@@ -1527,6 +1536,8 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
     function sayi(v){return +((v&&(v.integerValue||v.doubleValue))||0)}
     function yzYukle(){fs('GET','ayar/yarisma').then(function(d){var a=coz(d)||{};$('#yzA').checked=a.ca==null?true:!!+a.ca;$('#yzG').value=String(a.cg==null?5:a.cg);$('#yzS').value=a.cs||'21:00';$('#yzD').value=a.cd||60;$('#yzH').value=a.hd||0;$('#yzO').value=a.co||''}).catch(function(){$('#yzA').checked=true;$('#yzG').value='5';$('#yzS').value='21:00';$('#yzD').value=60;$('#yzH').value=0});
      fs('POST','yarisma/h'+HF+':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'puan'}]},aggregations:[{alias:'n',count:{}},{alias:'t',sum:{field:{fieldPath:'puan'}}}]}}).then(function(a){var f=(a&&a[0]&&a[0].result&&a[0].result.aggregateFields)||{};$('#yzI').textContent='Bu hafta ('+(HF+1)+'. hafta): '+sayi(f.n)+' kişi, '+sayi(f.t)+' doğru cevap.'}).catch(function(){})}
+    fs('GET','ayar/asr').then(function(d){var a=coz(d)||{};$('#asA').checked=a.acik==null?true:!!+a.acik;$('#asU').value=a.url||''}).catch(function(){$('#asA').checked=true});
+    $('#asK').onclick=function(){var u=($('#asU').value||'').trim();if(u&&!/^https:\/\/[a-z0-9.-]+(\/[^\s]*)?$/i.test(u)){st('#asSt','Adres https:// ile başlamalı.',1);return}fs('PATCH','ayar/asr',{fields:alan({acik:$('#asA').checked?1:0,url:u})}).then(function(){st('#asSt','Kaydedildi. Uygulamada Asr açıldığında hemen geçerli.')},function(x){st('#asSt','Kaydedilemedi: '+(x&&x.message)+' · Kuralları güncellediniz mi?',1)})};
     $('#yzK').onclick=function(){var o={ca:$('#yzA').checked?1:0,cg:+$('#yzG').value,cs:$('#yzS').value||'21:00',cd:Math.max(10,Math.min(240,+$('#yzD').value||60)),hd:Math.max(0,+$('#yzH').value||0),co:$('#yzO').value||''};
      fs('PATCH','ayar/yarisma',{fields:alan(o)}).then(function(){st('#yzSt','Kaydedildi. Uygulamada hemen geçerli.')},function(x){st('#yzSt','Kaydedilemedi: '+(x&&x.message)+' · Kuralları güncellediniz mi?',1)})};
     var yzAc=$('#yzL').parentNode;yzAc.addEventListener('toggle',function(){if(!yzAc.open)return;$('#yzL').innerHTML='Yükleniyor…';
