@@ -1,5 +1,5 @@
 v-2026-12-25-muhasebe|vaaz|1798129820445|1798189200000|Yeni uzun sohbet: Muhasebe|Ömür Sermayesinin Hesabı Üzerine · Okumak için dokunun.|vaaz.html#s-2026-12-25-muhasebe
-h-2026-12-24-muhasebe|hutbe|1798152417514|1798189200000|Yeni Cuma hutbesi|Muhasebe · Büyük yazıyla okuyun, dinleyin.|hutbe.html
+h-2026-12-24-muhasebe|hutbe|1798152578848|1798189200000|Yeni Cuma hutbesi|Muhasebe · Büyük yazıyla okuyun, dinleyin.|hutbe.html
 g-2026-12-25|gunluk|1798173000000|1798225200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 hc-2026-12-25|hutbe|1798178400000|1798189200000|Hayırlı Cumalar|Bu haftanın hutbesi: undefined|hutbe.html
 hc-2026-12-25|hutbe|1798178400000|1798189200000|Hayırlı Cumalar|Bu haftanın hutbesi: Muhasebe|hutbe.html
