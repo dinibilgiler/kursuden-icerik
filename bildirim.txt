@@ -1,8 +1,8 @@
-g-2026-12-24|gunluk|1798086600000|1798138800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 v-2026-12-25-muhasebe|vaaz|1798129820445|1798189200000|Yeni uzun sohbet: Muhasebe|Ömür Sermayesinin Hesabı Üzerine · Okumak için dokunun.|vaaz.html#s-2026-12-25-muhasebe
-c-2026-12-24|cuma|1798131600000|1798144200000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
+h-2026-12-24-muhasebe|hutbe|1798152417514|1798189200000|Yeni Cuma hutbesi|Muhasebe · Büyük yazıyla okuyun, dinleyin.|hutbe.html
 g-2026-12-25|gunluk|1798173000000|1798225200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 hc-2026-12-25|hutbe|1798178400000|1798189200000|Hayırlı Cumalar|Bu haftanın hutbesi: undefined|hutbe.html
+hc-2026-12-25|hutbe|1798178400000|1798189200000|Hayırlı Cumalar|Bu haftanın hutbesi: Muhasebe|hutbe.html
 kh-kehf2973|birlikte|1798180200000|1798223400000|📖 Cuma Kehf halkası|Bugün Cuma: Kehf Sûresini birlikte okuyalım. Okuyunca halkada dokunun, kaç kişi okuduk görelim.|cevrimici.html#k-kehf2973
 t-2026-12-25|test|1798210800000|1798230600000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2026-12-25|ezber|1798219800000|1798230600000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
