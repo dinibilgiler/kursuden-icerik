@@ -1,6 +1,8 @@
 g-2026-12-24|gunluk|1798086600000|1798138800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
+v-2026-12-25-muhasebe|vaaz|1798129820445|1798189200000|Yeni uzun sohbet: Muhasebe|Ömür Sermayesinin Hesabı Üzerine · Okumak için dokunun.|vaaz.html#s-2026-12-25-muhasebe
 c-2026-12-24|cuma|1798131600000|1798144200000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2026-12-25|gunluk|1798173000000|1798225200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
+hc-2026-12-25|hutbe|1798178400000|1798189200000|Hayırlı Cumalar|Bu haftanın hutbesi: undefined|hutbe.html
 kh-kehf2973|birlikte|1798180200000|1798223400000|📖 Cuma Kehf halkası|Bugün Cuma: Kehf Sûresini birlikte okuyalım. Okuyunca halkada dokunun, kaç kişi okuduk görelim.|cevrimici.html#k-kehf2973
 t-2026-12-25|test|1798210800000|1798230600000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2026-12-25|ezber|1798219800000|1798230600000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
@@ -105,6 +107,7 @@ g-2027-2-14|gunluk|1802579400000|1802631600000|Günün Sohbeti|Bugünkü sohbeti
 g-2027-2-15|gunluk|1802665800000|1802718000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-2-15|ezber|1802712600000|1802723400000|Ezber Kartları|Bu akşam kısa bir dua ezberlemeye ne dersiniz? Kartınız hazır.|index.html#ezber
 g-2027-2-16|gunluk|1802752200000|1802804400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
+f-2027-2-16|kesif|1802798100000|1802809800000|🎧 Sohbeti dinleyin|Sohbet sayfasındaki hoparlöre dokunun; uygulamadan çıksanız da okuma sohbetin sonuna kadar sürer.|sabah.html#devam
 g-2027-2-17|gunluk|1802838600000|1802890800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-2-17|ezber|1802885400000|1802896200000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-2-18|gunluk|1802925000000|1802977200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
