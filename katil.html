@@ -10,7 +10,8 @@ a.c{display:block;margin:12px 0;padding:14px 18px;border-radius:999px;background
 if(/^[a-z0-9-]{1,40}$/.test(s)&&/^[a-z0-9-]{1,40}$/.test(a)){var T=document.getElementById('t'),A=document.getElementById('a'),k=(q.get('k')||'').slice(0,24),v=(q.get('v')||'').slice(0,24),b=(q.get('t')||'').slice(0,80);
  document.querySelector('.k>div').textContent='🎁';T.textContent=(k?'Sevgili '+k+', ':'')+'size bir sohbet hediye edildi';A.textContent=(b?'“'+b+'”':'Kürsüden Gönüllere’den bir sohbet')+(v?' · '+v+' tarafından':'');
  var su='kursuden://ac/'+s+'.html#'+a;document.getElementById('ac').href=su;document.getElementById('ac').textContent='Sohbeti uygulamada aç';
- var kd=document.getElementById('kd');kd.style.display='none';kd.previousElementSibling.innerHTML='<small>Uygulama yüklüyse “Sohbeti uygulamada aç”a dokunun. Yüklü değilse önce uygulamayı ücretsiz indirin, sonra bu bağlantıya yeniden dokunun.</small>';
+ if(s==='hutbe'){document.querySelector('.k>div').textContent='🕌';T.textContent=(k?'Sevgili '+k+', ':'')+'size Cuma hutbesi gönderildi';A.textContent=(b?'“'+b+'”':'Diyanet İşleri Başkanlığı Cuma hutbesi')+(v?' · '+v+' tarafından':'');document.getElementById('ac').textContent='Hutbeyi uygulamada aç'}
+ var kd=document.getElementById('kd');kd.style.display='none';kd.previousElementSibling.innerHTML='<small>Uygulama yüklüyse “'+document.getElementById('ac').textContent+'”a dokunun. Yüklü değilse önce uygulamayı ücretsiz indirin, sonra bu bağlantıya yeniden dokunun.</small>';
  if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('mg').href='https://apps.apple.com/tr/app/id6830718929';setTimeout(function(){location.href=su},500);return}
 var t=null,id='';['h','k','d'].forEach(function(x){if(q.get(x)){t=x;id=String(q.get(x)).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)}});
 if(!t||id.length!==8){document.getElementById('t').textContent='Geçersiz bağlantı';return}
