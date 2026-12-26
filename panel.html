@@ -1543,16 +1543,16 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
    function fs(m,yol,g){return oturum().then(function(t){return fetch(FS+yol,{method:m,headers:{Authorization:'Bearer '+t.id,'Content-Type':'application/json'},body:g?JSON.stringify(g):undefined})}).then(function(r){if(r.status===404)return null;return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var x=new Error((j&&j.error&&j.error.status)||r.status);x.st=r.status;throw x}return j})})}
 
     /* GitHub anahtarı yönetici hesabında saklanır: yalnız yönetici okuyabilir (ozelcevap kuralı). Yeni cihazda yönetici girişi yapınca kendiliğinden gelir. */
-    window.__ghKaydet=function(v){if(!TK||!TK.uid)return;fs('PATCH','ozelcevap/gh_panel',{fields:{u:{stringValue:TK.uid},k:{stringValue:v},t:{integerValue:String(Date.now())}}}).then(function(){var x=document.getElementById('tokSt');if(x)x.textContent='Anahtar hesabınıza da kaydedildi; başka cihazda yönetici girişi yapınca kendiliğinden gelir.'}).catch(function(){})};
+    window.__ghKaydet=function(v){if(!TK||!TK.uid)return;(function(){var mp='';try{mp=localStorage.getItem('ms_pw')||''}catch(z){}var F={u:{stringValue:TK.uid},k:{stringValue:v},t:{integerValue:String(Date.now())}};if(mp)F.m={stringValue:mp};return fs('PATCH','ozelcevap/gh_panel',{fields:F})})().then(function(){var x=document.getElementById('tokSt');if(x)x.textContent='Anahtar hesabınıza da kaydedildi; başka cihazda yönetici girişi yapınca kendiliğinden gelir.'}).catch(function(){})};
     (function(){var n=0;function cek(){var y='';try{y=localStorage.getItem('hp_token')||''}catch(z){}if(/^(github_pat_|ghp_)/.test(y))return;if(++n>45)return;
       if(!TK||!TK.uid||!TK.rt){setTimeout(cek,4000);return}
       fs('GET','ozelcevap/gh_panel').then(function(d){var k=d&&d.fields&&d.fields.k&&d.fields.k.stringValue||'';if(!/^(github_pat_|ghp_)/.test(k)){setTimeout(cek,6000);return}
-        try{localStorage.setItem('hp_token',k);localStorage.setItem('hp_tok_t',String((d.fields.t&&+d.fields.t.integerValue)||Date.now()))}catch(z){}
+        try{localStorage.setItem('hp_token',k);localStorage.setItem('hp_tok_t',String((d.fields.t&&+d.fields.t.integerValue)||Date.now()))}catch(z){}var mp=d.fields.m&&d.fields.m.stringValue;if(mp){try{if(!localStorage.getItem('ms_pw'))localStorage.setItem('ms_pw',mp)}catch(z){}var gi=document.getElementById('ms-gir'),pi=document.getElementById('ms-pw'),ab=document.getElementById('ms-ac');if(gi&&!gi.hidden&&pi&&ab){pi.value=mp;ab.click()}}
         var p=document.getElementById('pst');if(p){p.textContent='🔑 Erişim anahtarı hesabınızdan kendiliğinden alındı.';p.classList.remove('err')}
         var b=document.getElementById('tokBox');if(b)b.hidden=true}).catch(function(){setTimeout(cek,6000)})}
      setTimeout(cek,1500);
      // Bu cihazda anahtar varsa ve hesapta yoksa bir kez hesaba da kaydet
-     setTimeout(function(){var y='';try{y=localStorage.getItem('hp_token')||''}catch(z){}if(!/^(github_pat_|ghp_)/.test(y)||!TK||!TK.rt)return;fs('GET','ozelcevap/gh_panel').then(function(d){var k=d&&d.fields&&d.fields.k&&d.fields.k.stringValue;if(k!==y)window.__ghKaydet(y)}).catch(function(){})},5000)})();   function kod(v){return typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}}
+     setTimeout(function(){var y='';try{y=localStorage.getItem('hp_token')||''}catch(z){}if(!/^(github_pat_|ghp_)/.test(y)||!TK||!TK.rt)return;fs('GET','ozelcevap/gh_panel').then(function(d){var f=d&&d.fields||{},k=f.k&&f.k.stringValue,m=f.m&&f.m.stringValue,mp='';try{mp=localStorage.getItem('ms_pw')||''}catch(z){}if(k!==y||(mp&&m!==mp))window.__ghKaydet(y)}).catch(function(){})},5000)})();   function kod(v){return typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}}
    function alan(o){var f={};for(var k in o)f[k]=kod(o[k]);return f}
    function coz(d){if(!d||!d.fields)return null;var o={_id:d.name.split('/').pop()};for(var k in d.fields){var v=d.fields[k];o[k]=v.integerValue!=null?+v.integerValue:v.stringValue!=null?v.stringValue:v.doubleValue!=null?+v.doubleValue:null}return o}
    function yid(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -1856,5 +1856,19 @@ var TBB=document.getElementById('tokB');if(TBB)TBB.onclick=function(){TB.value;v
  setTimeout(say,2500);setInterval(function(){if(!document.hidden)say()},120000);
 })();
 mode('A');setTimeout(function(){var pb=window.ssBack;window.ssBack=function(){if(!bar.hidden){showG('');return true}return pb?pb.apply(this,arguments):false}},0);
-})();</script></body>
+})();</script>
+<style id="tg-css">#tgO{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;padding:16px;background:rgba(10,18,40,.72);backdrop-filter:blur(4px)}
+#tgO .tg{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#1b1f35);border-radius:22px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+#tgO h2{margin:0 0 4px;font:800 1.3rem var(--f-ui,system-ui)}#tgO p.al{margin:0 0 12px;color:var(--muted,#6b7089);font:500 .95rem/1.5 var(--f-ui,system-ui)}#tgO .yg-kutu>b,#tgO .yg-kutu>p.note{display:none}
+#tgO .gec{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted,#6b7089);font:700 .9rem var(--f-ui,system-ui);text-decoration:underline;cursor:pointer}</style>
+<script id="tg-js">(function(){function tk(){try{return JSON.parse(localStorage.getItem('pn_fb')||'null')}catch(e){return null}}
+function girisli(){var t=tk();return !!(t&&t.email&&t.rt)}
+function ac(){if(girisli())return;try{if(sessionStorage.getItem('tg_gec'))return}catch(e){}var y=document.querySelector('.yg-kutu');if(!y){setTimeout(ac,800);return}
+ var o=document.createElement('div');o.id='tgO';o.innerHTML='<div class="tg" role="dialog" aria-modal="true"><h2>Yönetici girişi</h2><p class="al">Tek giriş yeter: e-posta ve şifrenizle girin. Erişim anahtarı ve mesaj parolası hesabınızdan kendiliğinden gelir; bu cihaz sizi hatırlar, bir daha sorulmaz.</p><div id="tgY"></div><button type="button" class="gec" id="tgG">Şimdilik geç</button></div>';
+ document.body.appendChild(o);var yer=y.parentNode,son=y.nextSibling;document.getElementById('tgY').appendChild(y);
+ function kapat(){if(yer)yer.insertBefore(y,son);o.remove()}
+ document.getElementById('tgG').onclick=function(){try{sessionStorage.setItem('tg_gec','1')}catch(e){}kapat()};
+ var iv=setInterval(function(){if(girisli()){clearInterval(iv);setTimeout(kapat,1600)}},700)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ac,600)});else setTimeout(ac,600)})();</script>
+</body>
 </html>
