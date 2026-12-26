@@ -241,7 +241,7 @@ body.pzB{padding-bottom:84px}
         </label>
         <div class="row"><button type="button" class="btn" id="tokS">Kaydet</button><button type="button" class="btn" id="tokG">Göster</button><button type="button" class="btn" id="tokC">Anahtarı kopyala</button><button type="button" class="btn" id="tokD">Bu cihazdan sil</button></div>
         <p class="status" id="tokSt" aria-live="polite"></p>
-        <p class="note">Anahtar yalnızca bu cihazda saklanır. <b>Anahtarı kopyala</b> ile alıp telefonunuzun şifre yöneticisine (ör. Google Şifre Yöneticisi) "GitHub panel anahtarı" adıyla kaydedin; yeni bir telefonda oradan yapıştırırsınız.</p>
+        <p class="note">Anahtarı bir kez kaydetmeniz yeter: yönetici hesabınıza da saklanır (yalnızca siz görebilirsiniz). Başka bir bilgisayar ya da telefonda panele <b>yönetici girişi</b> yapınca anahtar kendiliğinden gelir; GitHub’a girmeniz gerekmez.</p>
         <button type="button" class="btn" id="tokH" aria-expanded="false">Anahtarım yok / unuttum</button>
         <div class="tkh" id="tkh" hidden>
           <p><b>Yeni anahtar 1 dakikada oluşturulur.</b> Unutmak bir şey kaybettirmez: hutbeler, duyurular ve giriş şifresi olduğu gibi kalır.</p>
@@ -1162,7 +1162,7 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
     x.textContent='Bu cihaza anahtar '+d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear()+' tarihinde kaydedildi; 1 yıllık seçtiyseniz '+e.getDate()+' '+AY[e.getMonth()]+' '+e.getFullYear()+' civarında yenileyin.'}
   $('#tokS').onclick=function(){var v=$('#tok').value.trim();if(!v){tsay('Önce anahtarı kutuya yapıştırın.',true);return}
     if(!/^(github_pat_|ghp_)/.test(v)){tsay('Bu bir GitHub anahtarına benzemiyor. "github_pat_" ile başlamalı.',true);return}
-    sv('hp_token',v);sv('hp_tok_t',String(Date.now()));tkAge();setTimeout(selfSync,300);$('#tok').type='password';$('#tokG').textContent='Göster';$('#tokBox').hidden=true;psay('Anahtar kaydedildi.')};
+    sv('hp_token',v);sv('hp_tok_t',String(Date.now()));tkAge();try{window.__ghKaydet&&window.__ghKaydet(v)}catch(z){}setTimeout(selfSync,300);$('#tok').type='password';$('#tokG').textContent='Göster';$('#tokBox').hidden=true;psay('Anahtar kaydedildi.')};
   $('#tokD').onclick=function(){try{localStorage.removeItem('hp_token');localStorage.removeItem('hp_tok_t')}catch(e){}$('#tok').value='';tkAge();tsay('Anahtar bu cihazdan silindi.')};
   $('#tokG').onclick=function(){var i=$('#tok'),sh=i.type==='password';i.type=sh?'text':'password';this.textContent=sh?'Gizle':'Göster'};
   $('#tokC').onclick=function(){var v=$('#tok').value.trim()||tok();if(!v){tsay('Kopyalanacak anahtar yok. Önce anahtarı girin.',true);return}
@@ -1541,7 +1541,18 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
     return y.catch(function(){if(TK&&TK.email)throw new Error('Yönetici oturumu sona erdi; Birlikte › Yönetici yetkisi bölümünden yeniden giriş yapın.');return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){return {id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn)*1000}})})
      .then(function(t){TK=t;try{localStorage.setItem('pn_fb',JSON.stringify(t))}catch(z){}return t})}
    function fs(m,yol,g){return oturum().then(function(t){return fetch(FS+yol,{method:m,headers:{Authorization:'Bearer '+t.id,'Content-Type':'application/json'},body:g?JSON.stringify(g):undefined})}).then(function(r){if(r.status===404)return null;return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var x=new Error((j&&j.error&&j.error.status)||r.status);x.st=r.status;throw x}return j})})}
-   function kod(v){return typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}}
+
+    /* GitHub anahtarı yönetici hesabında saklanır: yalnız yönetici okuyabilir (ozelcevap kuralı). Yeni cihazda yönetici girişi yapınca kendiliğinden gelir. */
+    window.__ghKaydet=function(v){if(!TK||!TK.uid)return;fs('PATCH','ozelcevap/gh_panel',{fields:{u:{stringValue:TK.uid},k:{stringValue:v},t:{integerValue:String(Date.now())}}}).then(function(){var x=document.getElementById('tokSt');if(x)x.textContent='Anahtar hesabınıza da kaydedildi; başka cihazda yönetici girişi yapınca kendiliğinden gelir.'}).catch(function(){})};
+    (function(){var n=0;function cek(){var y='';try{y=localStorage.getItem('hp_token')||''}catch(z){}if(/^(github_pat_|ghp_)/.test(y))return;if(++n>45)return;
+      if(!TK||!TK.uid||!TK.rt){setTimeout(cek,4000);return}
+      fs('GET','ozelcevap/gh_panel').then(function(d){var k=d&&d.fields&&d.fields.k&&d.fields.k.stringValue||'';if(!/^(github_pat_|ghp_)/.test(k)){setTimeout(cek,6000);return}
+        try{localStorage.setItem('hp_token',k);localStorage.setItem('hp_tok_t',String((d.fields.t&&+d.fields.t.integerValue)||Date.now()))}catch(z){}
+        var p=document.getElementById('pst');if(p){p.textContent='🔑 Erişim anahtarı hesabınızdan kendiliğinden alındı.';p.classList.remove('err')}
+        var b=document.getElementById('tokBox');if(b)b.hidden=true}).catch(function(){setTimeout(cek,6000)})}
+     setTimeout(cek,1500);
+     // Bu cihazda anahtar varsa ve hesapta yoksa bir kez hesaba da kaydet
+     setTimeout(function(){var y='';try{y=localStorage.getItem('hp_token')||''}catch(z){}if(!/^(github_pat_|ghp_)/.test(y)||!TK||!TK.rt)return;fs('GET','ozelcevap/gh_panel').then(function(d){var k=d&&d.fields&&d.fields.k&&d.fields.k.stringValue;if(k!==y)window.__ghKaydet(y)}).catch(function(){})},5000)})();   function kod(v){return typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}}
    function alan(o){var f={};for(var k in o)f[k]=kod(o[k]);return f}
    function coz(d){if(!d||!d.fields)return null;var o={_id:d.name.split('/').pop()};for(var k in d.fields){var v=d.fields[k];o[k]=v.integerValue!=null?+v.integerValue:v.stringValue!=null?v.stringValue:v.doubleValue!=null?+v.doubleValue:null}return o}
    function yid(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
