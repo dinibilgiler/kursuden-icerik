@@ -1895,5 +1895,34 @@ function kur(){var h=document.getElementById('ogH');var K={};try{K=JSON.parse(lo
   b.addEventListener('click',function(){d.classList.toggle('akb-k');K[ad]=d.classList.contains('akb-k')?0:1;try{localStorage.setItem('pn_akb',JSON.stringify(K))}catch(e){}})});
  var L=document.getElementById('og-l');if(L&&!L.dataset.akb){L.dataset.akb=1;L.addEventListener('click',function(e){var t=e.target.closest('#og-l>div>div:first-child');if(t)t.parentNode.classList.toggle('akac')})}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();setTimeout(kur,1500);})();</script>
+<style id="pzg-css">
+.pzg{margin:12px 0;border-radius:22px;background:var(--paper,#fff);box-shadow:0 4px 0 color-mix(in srgb,var(--k2) 40%,transparent),0 14px 26px -18px rgba(13,30,45,.5);overflow:hidden}
+.pzg>.pzg-b{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--k1),var(--k2));font:800 1.05rem var(--f-ui);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.pzg>.pzg-b i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);font-style:normal;font-size:19px}
+.pzg>.pzg-b small{display:block;font:600 .78rem var(--f-ui);opacity:.85;margin-top:2px}
+.pzg>.pzg-b .ok{margin-left:auto;transition:transform .2s;font-size:1.1rem}.pzg.kap>.pzg-b .ok{transform:rotate(-90deg)}
+.pzg>.pzg-b .rz{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#e5383b;color:#fff;font:900 13px/24px var(--f-ui);text-align:center;margin-left:auto}.pzg>.pzg-b .rz+.ok{margin-left:8px}
+.pzg>.pz-tl{padding:12px;margin:0!important}.pzg.kap>.pz-tl{display:none!important}
+.pzg.g1{--k1:#17807a;--k2:#0f5e57}.pzg.g2{--k1:#5b3be0;--k2:#3a2499}.pzg.g3{--k1:#1d6788;--k2:#0d3b4f}.pzg.g4{--k1:#4a5060;--k2:#2b2e36}
+</style>
+<script id="pzg-js">(function(){
+var G=[['g1','📜','Hutbe ve vaaz','Cuma hutbesi, uzun sohbet, düzeltme',['hutbe','vaaz','soh','arsiv']],['g2','✉️','Mesajlar ve duyurular','Gelen mesajlar, yorumlar, duyuru',['mesaj','yorum','duyuru','cami','surum']],['g3','🤝','Birlikte','Hatim, dua, Fatiha halkası, emanet',['birlikte','fatiha','emanetY']],['g4','⚙️','Ayarlar','Kullanım, uygulamalar, şifre',['sayac','uyg','sifre']]];
+var A={};try{A=JSON.parse(localStorage.getItem('pn_pzg')||'{}')}catch(e){}
+function rozet(sec){var n=0;[].forEach.call(sec.querySelectorAll('.pz-tl .pz-rz'),function(r){n+=parseInt(r.textContent,10)||1});var b=sec.querySelector('.pzg-b'),z=b.querySelector('.rz');if(n){if(!z){z=document.createElement('span');z.className='rz';b.insertBefore(z,b.querySelector('.ok'))}z.textContent=n}else if(z)z.remove()}
+function kur(){var home=document.querySelector('.pz-home');if(!home)return;var tl=home.querySelector(':scope>.pz-tl');if(!tl||home.querySelector('.pzg'))return;
+ var T={};[].forEach.call(tl.querySelectorAll(':scope>.pz-t'),function(b){T[b.dataset.g]=b});
+ var soru=T.soru,frag=document.createDocumentFragment(),kul={};
+ G.forEach(function(g,gi){var sec=document.createElement('section');sec.className='pzg '+g[0];var acik=(g[0] in A)?A[g[0]]:(gi===0);if(!acik)sec.classList.add('kap');
+  sec.innerHTML='<button type="button" class="pzg-b"><i>'+g[1]+'</i><span>'+g[2]+'<small>'+g[3]+'</small></span><span class="ok">▾</span></button>';
+  var t=document.createElement('div');t.className='pz-tl';g[4].forEach(function(id){if(T[id]){T[id].classList.remove('big');t.appendChild(T[id]);kul[id]=1}});sec.appendChild(t);
+  sec.firstChild.onclick=function(e){e.stopPropagation();sec.classList.toggle('kap');A[g[0]]=!sec.classList.contains('kap');try{localStorage.setItem('pn_pzg',JSON.stringify(A))}catch(er){}};
+  frag.appendChild(sec);
+  if(gi===0&&soru){var w=document.createElement('div');w.className='pz-tl';w.style.margin='0';soru.classList.add('big');w.appendChild(soru);kul.soru=1;frag.appendChild(w)}});
+ var kalan=[].filter.call(tl.querySelectorAll(':scope>.pz-t'),function(b){return !kul[b.dataset.g]});
+ if(kalan.length){var s4=frag.querySelector('.g4 .pz-tl');kalan.forEach(function(b){s4.appendChild(b)})}
+ tl.replaceWith(frag);
+ [].forEach.call(home.querySelectorAll('.pzg'),function(sec){rozet(sec);new MutationObserver(function(){rozet(sec)}).observe(sec.querySelector('.pz-tl'),{subtree:true,childList:true,characterData:true})})}
+function izle(){var home=document.querySelector('.pz-home');if(!home){setTimeout(izle,300);return}kur();new MutationObserver(kur).observe(home,{childList:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',izle);else izle();})();</script>
 </body>
 </html>
