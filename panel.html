@@ -1870,5 +1870,17 @@ function ac(){if(girisli())return;try{if(sessionStorage.getItem('tg_gec'))return
  document.getElementById('tgG').onclick=function(){try{sessionStorage.setItem('tg_gec','1')}catch(e){}kapat()};
  var iv=setInterval(function(){if(girisli()){clearInterval(iv);setTimeout(kapat,1600)}},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ac,600)});else setTimeout(ac,600)})();</script>
+<style id="ac-kp">.kp-b{display:flex!important;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none}
+.kp-b:after{content:"▾";font-size:1.1em;color:var(--muted);transition:transform .2s}.kp.kapali>.kp-b:after{transform:rotate(-90deg)}
+.kp.kapali>:not(.kp-b){display:none!important}.kp.kapali{gap:0!important}
+#og-l>div>.row,#og-l>div>.oz{display:none!important}#og-l>div.ac>.row{display:flex!important}#og-l>div.ac>.oz{display:block!important}
+#og-l>div>div:first-child{cursor:pointer;position:relative;padding-right:22px}#og-l>div>div:first-child:after{content:"▾";position:absolute;right:0;top:0;color:var(--muted)}#og-l>div.ac>div:first-child:after{content:"▴"}</style>
+<script id="ac-kp-js">(function(){
+function kur(){var h=document.getElementById('ogH');if(!h)return;var K={};try{K=JSON.parse(localStorage.getItem('pn_kp')||'{}')}catch(e){}
+ var kutular=[].slice.call(h.parentNode.querySelectorAll('div')).filter(function(d){var b=d.firstElementChild;return b&&b.tagName==='B'&&b.textContent.trim().length>2&&/border/.test(d.getAttribute('style')||'')&&!d.classList.contains('kp')&&(h.compareDocumentPosition(d)&4)});
+ kutular.forEach(function(d){var b=d.firstElementChild,ad=b.textContent.trim();d.classList.add('kp');b.classList.add('kp-b');if(K[ad]!==1)d.classList.add('kapali');
+  b.addEventListener('click',function(){d.classList.toggle('kapali');K[ad]=d.classList.contains('kapali')?0:1;try{localStorage.setItem('pn_kp',JSON.stringify(K))}catch(e){}})});
+ var L=document.getElementById('og-l');if(L&&!L.dataset.kp){L.dataset.kp=1;L.addEventListener('click',function(e){var t=e.target.closest('#og-l>div>div:first-child');if(t)t.parentNode.classList.toggle('ac')})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();})();</script>
 </body>
 </html>
