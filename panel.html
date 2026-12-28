@@ -570,7 +570,7 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
         <div class="row" style="flex-wrap:wrap;gap:8px"><select id="dn-t" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--f-ui);padding:8px 10px"><option value="h">Hatim</option><option value="k">Dua halkası</option><option value="d">Dua zinciri</option></select><input id="dn-k" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--f-ui);padding:8px 10px;flex:1;min-width:180px" placeholder="Bağlantı veya kod"><button type="button" class="btn" id="dn-g">Bul</button></div>
         <div id="dn-s"></div>
       </div>
-      <details open id="og-det" style="margin-top:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px"><summary style="font:800 .95rem var(--f-ui);cursor:pointer">Yönetici yetkisi (bir kez kurulur)</summary>
+      <details id="og-det" style="margin-top:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px"><summary style="font:800 .95rem var(--f-ui);cursor:pointer">Yönetici yetkisi (bir kez kurulur)</summary>
         <p class="note">Başkalarının gruplarını silebilmeniz için bu panelin kimliği Firebase kurallarına yazılmalı. Aşağıdaki metni kopyalayın; Firebase › Firestore Database › <b>Kurallar</b> sekmesinde tüm metni silip bunu yapıştırın ve <b>Yayınla</b> deyin. Tarayıcı verilerini silerseniz kimlik değişir; o zaman bu adımı yenileyin.</p>
         <div class="yg-kutu"><b>🔐 Kalıcı yönetici girişi</b><p class="note" style="margin:0">E-posta ve şifreyle giriş yapın. Uygulamayı silip yükleseniz de, başka telefondan da aynı bilgilerle girince yönetici olursunuz; kuralları bir daha değiştirmeniz gerekmez. İlk girişte hesap kendiliğinden açılır.</p>
           <input id="yg-m" type="email" autocomplete="username" placeholder="E-posta adresiniz" style="border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--f-ui);padding:8px 10px;width:100%;box-sizing:border-box">
@@ -1870,5 +1870,30 @@ function ac(){if(girisli())return;try{if(sessionStorage.getItem('tg_gec'))return
  document.getElementById('tgG').onclick=function(){try{sessionStorage.setItem('tg_gec','1')}catch(e){}kapat()};
  var iv=setInterval(function(){if(girisli()){clearInterval(iv);setTimeout(kapat,1600)}},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ac,600)});else setTimeout(ac,600)})();</script>
+<style id="akb-css">
+.akb{--k1:#145a6e;--k2:#0d3b4f;border:0!important;padding:0!important;border-radius:20px!important;background:var(--paper,#fff);box-shadow:0 4px 0 color-mix(in srgb,var(--k2) 40%,transparent),0 14px 26px -18px rgba(13,30,45,.55);overflow:hidden!important;gap:0!important}
+.akb>.akb-b{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:14px 16px!important;font:800 1rem var(--f-ui)!important;color:#fff!important;background:linear-gradient(135deg,var(--k1),var(--k2));cursor:pointer;user-select:none;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.akb>.akb-b i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);font-style:normal;font-size:17px}
+.akb>.akb-b:after{content:"▾";margin-left:auto;transition:transform .2s;opacity:.9}.akb.akb-k>.akb-b:after{transform:rotate(-90deg)}
+.akb.akb-k>:not(.akb-b){display:none!important}
+.akb:not(.akb-k)>:not(.akb-b){margin:10px 14px 0!important}.akb:not(.akb-k){padding-bottom:14px!important}
+.akb.k1{--k1:#17807a;--k2:#0f5e57}.akb.k2{--k1:#1d6788;--k2:#0d3b4f}.akb.k3{--k1:#d8475a;--k2:#a3243a}.akb.k4{--k1:#2a5f9e;--k2:#1b3b6b}.akb.k5{--k1:#c9a24f;--k2:#97712a}.akb.k6{--k1:#4a5060;--k2:#2b2e36}.akb.k7{--k1:#b8862b;--k2:#8a5f14}
+.akb+.akb,.akb+details,details+.akb{margin-top:12px!important}
+#og-l>div>.row,#og-l>div>.oz{display:none!important}#og-l>div.akac>.row{display:flex!important}#og-l>div.akac>.oz{display:block!important}
+#og-l>div{border:0!important;border-left:4px solid #1d6788!important;background:rgba(29,103,136,.07);border-radius:14px!important}
+#og-l>div>div:first-child{cursor:pointer;position:relative;padding-right:24px}#og-l>div>div:first-child:after{content:"▾";position:absolute;right:2px;top:0;color:#1d6788}#og-l>div.akac>div:first-child:after{content:"▴"}
+#og-det>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0;padding:14px 16px;font:800 1rem var(--f-ui)!important;text-shadow:0 1px 0 rgba(0,0,0,.2);color:#fff;background:linear-gradient(135deg,#b8862b,#8a5f14)}#og-det>summary::-webkit-details-marker{display:none}#og-det>summary:before{content:"🔐";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18);font-size:17px}#og-det>summary:after{content:"▾";margin-left:auto;transform:rotate(-90deg);transition:transform .2s}#og-det[open]>summary:after{transform:none}#og-det>:not(summary){margin-left:14px;margin-right:14px}#og-det[open]{padding-bottom:12px!important}#og-det{overflow:hidden;border:0!important;padding:0!important;margin-top:12px!important;border-radius:20px!important;background:var(--paper,#fff);box-shadow:0 4px 0 rgba(138,95,20,.35)}
+</style>
+<script id="akb-js">(function(){
+var R=[[/^yeni/i,'k1','➕'],[/yayında/i,'k2','📡'],[/canlı/i,'k3','🔴'],[/ramazan/i,'k4','🌙'],[/kullanıcı/i,'k5','👥'],[/denetim/i,'k6','🛡️'],[/firebase kural/i,'k7','🔐']];
+function kur(){var h=document.getElementById('ogH');var K={};try{K=JSON.parse(localStorage.getItem('pn_akb')||'{}')}catch(e){}
+ var aday=[];if(h)aday=[].slice.call(h.parentNode.querySelectorAll('div')).filter(function(d){var b=d.firstElementChild;return b&&b.tagName==='B'&&b.textContent.trim().length>3&&/border/.test(d.getAttribute('style')||'')&&(h.compareDocumentPosition(d)&4)});
+ var kk=document.getElementById('kuralKart');if(kk)aday.push(kk);
+ aday.forEach(function(d){if(d.classList.contains('akb'))return;var b=d.firstElementChild,ad=b.textContent.trim(),r=null;R.forEach(function(x){if(!r&&x[0].test(ad))r=x});if(!r)return;
+  d.classList.add('akb',r[1]);b.classList.add('akb-b');b.innerHTML='<i>'+r[2]+'</i>'+ad.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'');
+  if(K[ad]!==1)d.classList.add('akb-k');
+  b.addEventListener('click',function(){d.classList.toggle('akb-k');K[ad]=d.classList.contains('akb-k')?0:1;try{localStorage.setItem('pn_akb',JSON.stringify(K))}catch(e){}})});
+ var L=document.getElementById('og-l');if(L&&!L.dataset.akb){L.dataset.akb=1;L.addEventListener('click',function(e){var t=e.target.closest('#og-l>div>div:first-child');if(t)t.parentNode.classList.toggle('akac')})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();setTimeout(kur,1500);})();</script>
 </body>
 </html>
