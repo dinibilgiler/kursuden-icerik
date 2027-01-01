@@ -1245,8 +1245,8 @@ try{var pw=localStorage.getItem('ms_pw');(pw?ac(pw,1):Promise.reject()).catch(fu
       var k=KSF[Math.floor((d.getTime()-bas)/(7*864e5))%KSF.length];R.push(['f-'+g,'kesif',t1,t2,k[0],k[1],k[2]])}return R}
   function bildir(items){
     return gh('bildirim.txt').then(function(g){var L=[];if(g.ok&&g.j.content){try{L=ub64(g.j.content).split('\n')}catch(e){L=[]}}
-      var now=Date.now(),yeni=kandilKayit().concat(gunlukKayit(),ezberKayit(),testKayit(),cumaKayit(),kesifKayit(),items||[]),ids={};yeni.forEach(function(x){ids[x[0]]=1});
-      L=L.filter(function(l){var f=l.split('|');return f.length>=7&&+f[3]>now&&!ids[f[0]]});
+      var now=Date.now(),yeni=kandilKayit().concat(gunlukKayit(),ezberKayit(),testKayit(),kesifKayit(),items||[]),ids={};yeni.forEach(function(x){ids[x[0]]=1});
+      L=L.filter(function(l){var f=l.split('|');return f.length>=7&&+f[3]>now&&!ids[f[0]]&&f[1]!=='cuma'&&!/undefined/.test(l)});
       yeni.forEach(function(x){L.push([x[0],x[1],Math.round(x[2]),Math.round(x[3]),btemiz(x[4]),btemiz(x[5]),x[6]].join('|'))});
       L.sort(function(a,b){return (+a.split('|')[2])-(+b.split('|')[2])});
       return put('bildirim.txt',L.join('\n')+'\n','Bildirim: '+((items||[]).map(function(x){return x[4]}).join(', ')||'kandiller'))}).catch(function(e){console.warn('bildirim',e)})}

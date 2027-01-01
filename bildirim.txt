@@ -1,9 +1,7 @@
 g-2026-12-31|gunluk|1798691400000|1798743600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-c-2026-12-31|cuma|1798736400000|1798749000000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 v-2027-01-01-islam|vaaz|1798739907979|1798794000000|Yeni uzun sohbet: İslam|En Büyük Nimet Üzerine · Okumak için dokunun.|vaaz.html#s-2027-01-01-islam
 h-2026-12-31-islam-nimeti|hutbe|1798741098967|1798794000000|Yeni Cuma hutbesi|İslam Nimeti · Büyük yazıyla okuyun, dinleyin.|hutbe.html
 g-2027-1-1|gunluk|1798777800000|1798830000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-hc-2027-1-1|hutbe|1798783200000|1798794000000|Hayırlı Cumalar|Bu haftanın hutbesi: undefined|hutbe.html
 hc-2027-1-1|hutbe|1798783200000|1798794000000|Hayırlı Cumalar|Bu haftanın hutbesi: İslam Nimeti|hutbe.html
 kh-kehf2974|birlikte|1798785000000|1798828200000|📖 Cuma Kehf halkası|Bugün Cuma: Kehf Sûresini birlikte okuyalım. Okuyunca halkada dokunun, kaç kişi okuduk görelim.|cevrimici.html#k-kehf2974
 t-2027-1-1|test|1798815600000|1798835400000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
@@ -19,7 +17,6 @@ f-2027-1-5|kesif|1799169300000|1799181000000|⏳ Vakte geri sayım|Sıradaki nam
 g-2027-1-6|gunluk|1799209800000|1799262000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-1-6|ezber|1799256600000|1799267400000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-1-7|gunluk|1799296200000|1799348400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-c-2027-1-7|cuma|1799341200000|1799353800000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2027-1-8|gunluk|1799382600000|1799434800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 t-2027-1-8|test|1799420400000|1799440200000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2027-1-8|ezber|1799429400000|1799440200000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
@@ -32,7 +29,6 @@ f-2027-1-12|kesif|1799774100000|1799785800000|✍️ Söz kartları|Sohbetteki �
 g-2027-1-13|gunluk|1799814600000|1799866800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-1-13|ezber|1799861400000|1799872200000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-1-14|gunluk|1799901000000|1799953200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-c-2027-1-14|cuma|1799946000000|1799958600000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2027-1-15|gunluk|1799987400000|1800039600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 t-2027-1-15|test|1800025200000|1800045000000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2027-1-15|ezber|1800034200000|1800045000000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
@@ -46,7 +42,6 @@ g-2027-1-20|gunluk|1800419400000|1800471600000|Günün Sohbeti|Bugünkü sohbeti
 e-2027-1-20|ezber|1800466200000|1800477000000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-1-21|gunluk|1800505800000|1800558000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 k1-2027-01-22|kandil|1800522000000|1800561600000|Yarın akşam Berat Kandili|Yarın akşam Berat Kandili. Sohbetini şimdiden okuyabilirsiniz.|kandil.html#kandil-4
-c-2027-1-21|cuma|1800550800000|1800563400000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2027-1-22|gunluk|1800592200000|1800644400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 k2-2027-01-22|kandil|1800594000000|1800640800000|Bu gece Berat Kandili|Hayırlı kandiller! Bu gecenin sohbeti hazır.|kandil.html#kandil-4
 t-2027-1-22|test|1800630000000|1800649800000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
@@ -60,7 +55,6 @@ f-2027-1-26|kesif|1800983700000|1800995400000|📌 Simge kısayolları|Uygulama 
 g-2027-1-27|gunluk|1801024200000|1801076400000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-1-27|ezber|1801071000000|1801081800000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-1-28|gunluk|1801110600000|1801162800000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-c-2027-1-28|cuma|1801155600000|1801168200000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2027-1-29|gunluk|1801197000000|1801249200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 t-2027-1-29|test|1801234800000|1801254600000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2027-1-29|ezber|1801243800000|1801254600000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
@@ -73,7 +67,6 @@ f-2027-2-2|kesif|1801588500000|1801600200000|🔠 Kürsü modu|Sohbeti büyük y
 g-2027-2-3|gunluk|1801629000000|1801681200000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 e-2027-2-3|ezber|1801675800000|1801686600000|Ezber Kartları|Haftanın ezberi: bir hadis, birkaç dakika. Kartlarınızı açın.|index.html#ezber
 g-2027-2-4|gunluk|1801715400000|1801767600000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
-c-2027-2-4|cuma|1801760400000|1801773000000|Yarın Cuma 🕌|Hayırlı Cumalar. Bu haftanın Cuma sohbeti hazır; hutbe de Cuma günü uygulamada.|cuma.html
 g-2027-2-5|gunluk|1801801800000|1801854000000|Günün Sohbeti|Bugünkü sohbetiniz hazır: bir âyet, bir hadis, bir kıssa ve bir dua. Kaldığınız yerden devam edin.|sabah.html#devam
 t-2027-2-5|test|1801839600000|1801859400000|Haftanın testi hazır|Bu haftanın sohbetlerinden 5 soru. Kaç doğru yapacaksınız?|index.html#test
 e-2027-2-5|ezber|1801848600000|1801859400000|Ezber Kartları|Ezberlediklerinizi tekrar edin; tekrar, ezberi kalıcı kılar.|index.html#ezber
